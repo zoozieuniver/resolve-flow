@@ -1,0 +1,39 @@
+# resolve-flow configuration file
+
+[general]
+# Maximum CPU threads allowed for FFmpeg processes (0 = auto / low priority)
+ffmpeg_threads = 4
+# Path to ffmpeg executable (leave "ffmpeg" if in PATH, or specify absolute path like "/usr/bin/ffmpeg")
+ffmpeg_path = "ffmpeg"
+# Enable native desktop notifications
+enable_notifications = true
+# Log level: "info", "debug", "warn", "error"
+log_level = "info"
+
+[backup]
+# When true, moves original media into trash backup after successful transcode
+delete_original_after_transcode = true
+# Directory storing temporary backups with .bak.json manifests
+trash_dir = "./.resolve-flow-trash"
+# Auto purge backup files older than X days (0 = disabled, manual purge only)
+auto_purge_days = 7
+
+[ingest]
+# Watch directory where raw videos are dropped
+watch_dir = "~/Videos/Resolve/Ingest_Input"
+# Output directory for editing-ready video files (ProRes / DNxHR / PCM)
+output_dir = "~/Videos/Resolve/Ingest_Ready"
+# Transcode preset: "prores_422", "dnxhr_hq", "dnxhr_sq", "h264_pcm"
+preset = "prores_422"
+# Container format extension: "mov"
+output_extension = "mov"
+
+[export]
+# Watch directory where DaVinci Resolve exports high-quality renders
+watch_dir = "~/Videos/Resolve/Export_Masters"
+# Output directory for web-optimized videos (Discord, Telegram, YouTube)
+output_dir = "~/Videos/Resolve/Export_Web"
+# Transcode preset: "web_h264", "web_h265"
+preset = "web_h264"
+# Container format extension: "mp4"
+output_extension = "mp4"
