@@ -33,6 +33,11 @@ async fn main() -> Result<()> {
             println!("✅ Generated default configuration at: {}", config_path.display());
             return Ok(());
         }
+        Some(Commands::Gui) => {
+            let cfg = Config::load_from_file(&config_path)?;
+            ui::run_gui(cfg, config_path).map_err(|e| anyhow::anyhow!("GUI error: {}", e))?;
+            return Ok(());
+        }
         Some(Commands::ListTrash) => {
             let cfg = Config::load_from_file(&config_path)?;
             let trash_dir = Config::expand_path(&cfg.backup.trash_dir);

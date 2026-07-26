@@ -22,6 +22,9 @@ pub enum Commands {
     /// Run the passive folder watcher daemon (default)
     Watch,
 
+    /// Launch interactive desktop GUI interface
+    Gui,
+
     /// Convert a single video file manually
     Convert {
         /// Input video file path
