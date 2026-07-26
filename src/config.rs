@@ -4,6 +4,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(default)]
 pub struct Config {
     pub general: GeneralConfig,
     pub backup: BackupConfig,
@@ -12,6 +13,7 @@ pub struct Config {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(default)]
 pub struct GeneralConfig {
     pub ffmpeg_threads: usize,
     pub ffmpeg_path: String,
@@ -21,6 +23,7 @@ pub struct GeneralConfig {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(default)]
 pub struct BackupConfig {
     pub delete_original_after_transcode: bool,
     pub trash_dir: String,
@@ -28,6 +31,7 @@ pub struct BackupConfig {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(default)]
 pub struct FolderWatchConfig {
     pub watch_dir: String,
     pub output_dir: String,
@@ -35,21 +39,44 @@ pub struct FolderWatchConfig {
     pub output_extension: String,
 }
 
+impl Default for GeneralConfig {
+    fn default() -> Self {
+        Self {
+            ffmpeg_threads: 4,
+            ffmpeg_path: "ffmpeg".to_string(),
+            enable_notifications: true,
+            autostart_watcher_daemon: true,
+            log_level: "info".to_string(),
+        }
+    }
+}
+
+impl Default for BackupConfig {
+    fn default() -> Self {
+        Self {
+            delete_original_after_transcode: true,
+            trash_dir: "./.resolve-flow-trash".to_string(),
+            auto_purge_days: 7,
+        }
+    }
+}
+
+impl Default for FolderWatchConfig {
+    fn default() -> Self {
+        Self {
+            watch_dir: "~/Videos/Resolve/Ingest_Input".to_string(),
+            output_dir: "~/Videos/Resolve/Ingest_Ready".to_string(),
+            preset: "prores_422".to_string(),
+            output_extension: "mov".to_string(),
+        }
+    }
+}
+
 impl Default for Config {
     fn default() -> Self {
         Self {
-            general: GeneralConfig {
-                ffmpeg_threads: 4,
-                ffmpeg_path: "ffmpeg".to_string(),
-                enable_notifications: true,
-                autostart_watcher_daemon: true,
-                log_level: "info".to_string(),
-            },
-            backup: BackupConfig {
-                delete_original_after_transcode: true,
-                trash_dir: "./.resolve-flow-trash".to_string(),
-                auto_purge_days: 7,
-            },
+            general: GeneralConfig::default(),
+            backup: BackupConfig::default(),
             ingest: FolderWatchConfig {
                 watch_dir: "~/Videos/Resolve/Ingest_Input".to_string(),
                 output_dir: "~/Videos/Resolve/Ingest_Ready".to_string(),
