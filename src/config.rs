@@ -16,6 +16,7 @@ pub struct GeneralConfig {
     pub ffmpeg_threads: usize,
     pub ffmpeg_path: String,
     pub enable_notifications: bool,
+    pub autostart_watcher_daemon: bool,
     pub log_level: String,
 }
 
@@ -41,6 +42,7 @@ impl Default for Config {
                 ffmpeg_threads: 4,
                 ffmpeg_path: "ffmpeg".to_string(),
                 enable_notifications: true,
+                autostart_watcher_daemon: true,
                 log_level: "info".to_string(),
             },
             backup: BackupConfig {

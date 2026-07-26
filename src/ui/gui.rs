@@ -42,19 +42,25 @@ impl ResolveFlowApp {
             .and_then(|t| t.list_backups())
             .unwrap_or_default();
 
-        Self {
+        let mut app = Self {
             config,
             config_path,
             current_tab: Tab::Watcher,
             is_watching: false,
-            log_messages: Arc::new(Mutex::new(vec!["App initialized. Ready.".to_string()])),
+            log_messages: Arc::new(Mutex::new(vec!["App initialized.".to_string()])),
             input_file: String::new(),
             output_file: String::new(),
             selected_preset: "prores_422".to_string(),
             is_converting: false,
             status_message: String::new(),
             trash_items,
+        };
+
+        if app.config.general.autostart_watcher_daemon {
+            app.start_watcher();
         }
+
+        app
     }
 
     pub fn refresh_trash(&mut self) {
@@ -64,6 +70,24 @@ impl ResolveFlowApp {
                 self.trash_items = items;
             }
         }
+    }
+
+    pub fn start_watcher(&mut self) {
+        if self.is_watching {
+            return;
+        }
+        self.is_watching = true;
+        let cfg = self.config.clone();
+        let logs = self.log_messages.clone();
+        tokio::spawn(async move {
+            {
+                let mut logs_guard = logs.lock().await;
+                logs_guard.push("🟢 Пасивний демон моніторингу запущено в фоні.".to_string());
+            }
+            if let Ok(service) = FolderWatcherService::new(cfg) {
+                let _ = service.run().await;
+            }
+        });
     }
 }
 
@@ -105,18 +129,7 @@ impl ResolveFlowApp {
             } else {
                 ui.label("Статус: 🔴 ЗУПИНЕНИЙ");
                 if ui.button("▶️ Запустити фоновий демон").clicked() {
-                    self.is_watching = true;
-                    let cfg = self.config.clone();
-                    let logs = self.log_messages.clone();
-                    tokio::spawn(async move {
-                        let mut logs_guard = logs.lock().await;
-                        logs_guard.push("Запуск демона моніторингу...".to_string());
-                        drop(logs_guard);
-
-                        if let Ok(service) = FolderWatcherService::new(cfg) {
-                            let _ = service.run().await;
-                        }
-                    });
+                    self.start_watcher();
                 }
             }
         });
