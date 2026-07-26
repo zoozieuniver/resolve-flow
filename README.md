@@ -30,7 +30,31 @@
 
 ---
 
-## 🛠️ Встановлення та Збірка
+## ❄️ NixOS & Nix Flakes (Ідеально для NixOS)
+
+Для **NixOS** проект повністю підтримує **Nix Flakes**. Бінарний файл обгортається (`makeWrapper`) з усіма необхідними бібліотеками (Wayland, OpenGL, FFmpeg, X11):
+
+- **Швидкий запуск GUI без встановлення в систему**:
+  ```bash
+  nix run github:zoozieuniver/resolve-flow -- gui
+  # або локально з папки проекту:
+  nix run . -- gui
+  ```
+
+- **Встановлення в свій профіль (із появою в wofi)**:
+  ```bash
+  nix profile install .
+  ```
+
+- **Локальна збірка пакету**:
+  ```bash
+  nix build
+  ./result/bin/resolve-flow gui
+  ```
+
+---
+
+## 🛠️ Звичайне встановлення (Cargo / Linux)
 
 ### Вимоги:
 - [Rust & Cargo](https://rustup.rs/) (версія 1.70+)
